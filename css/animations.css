@@ -1,0 +1,67 @@
+/* Transições compartilhadas: movimento por transform/opacity para reduzir trabalho de pintura. */
+.scene {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  display: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  background: var(--night);
+}
+.scene.is-active { display: flex; opacity: 1; }
+.scene.is-entering {
+  animation: scene-enter var(--duration-scene-in, 820ms) var(--ease-scene-in) both;
+  will-change: opacity, transform;
+}
+.scene.is-leaving {
+  display: flex;
+  animation: scene-leave var(--duration-scene-out, 680ms) var(--ease-scene-out) both;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.scene[hidden] { display: none !important; }
+.scene-heading, .scene-header h1, .keepsake-content h1, .envelope-content h1, .letter-paper h1, .tunnel-message {
+  text-wrap: balance;
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+@keyframes scene-enter {
+  0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.993); }
+  68% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.001); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes scene-leave {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, -9px, 0) scale(0.997); }
+}
+.scene.is-fading {
+  display: flex;
+  opacity: 0;
+  transform: translate3d(0, -8px, 0) scale(0.997);
+  pointer-events: none;
+  transition: opacity 4800ms var(--ease-cinematic), transform 4800ms var(--ease-cinematic);
+  will-change: opacity, transform;
+}
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-delay: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  .scene.is-entering, .scene.is-leaving { will-change: auto; }
+}
