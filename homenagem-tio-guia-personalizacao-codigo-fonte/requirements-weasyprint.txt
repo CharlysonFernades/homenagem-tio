@@ -1,0 +1,2 @@
+# Dependência opcional para a renderização estática complementar (não executa JS).
+weasyprint==68.0

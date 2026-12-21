@@ -1,0 +1,41 @@
+.experience-main { width: 100%; min-height: 100svh; }
+.scene-opening {
+  align-items: center;
+  justify-content: center;
+  padding: clamp(28px, 6vw, 76px) 24px 104px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(54, 76, 116, 0.32), transparent min(54vw, 610px)),
+    radial-gradient(ellipse at 50% 110%, rgba(31, 48, 78, 0.38), transparent 60%),
+    linear-gradient(160deg, #101A2B 0%, #080D1A 48%, #050609 100%);
+}
+.opening-atmosphere { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 15%, rgba(2, 4, 9, 0.16) 100%); }
+.opening-content { position: relative; z-index: 1; width: min(720px, 100%); margin-top: -2vh; }
+.scene-eyebrow { margin: 0 0 22px; color: #AEBACB; font-size: 10px; font-weight: 650; letter-spacing: 0.22em; line-height: 1.5; }
+.opening-message { max-width: 760px; margin: 0 auto; color: var(--paper); font-size: clamp(28px, 5.1vw, 53px); font-weight: 400; letter-spacing: -0.045em; line-height: 1.28; animation: opening-reveal 4200ms var(--ease-cinematic) both; }
+.button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 25px; border: 1px solid transparent; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 650; letter-spacing: 0.035em; text-decoration: none; cursor: pointer; transition: color 220ms var(--ease-soft), background 220ms var(--ease-soft), border-color 220ms var(--ease-soft), transform 260ms var(--ease-object); }
+.button:hover:not(:disabled) { transform: translateY(-1px); }
+.button:focus-visible, .icon-button:focus-visible, .player-control:focus-visible, .player-expand:focus-visible, .player-close:focus-visible, .playlist-item:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 4px; }
+.button:disabled { cursor: not-allowed; opacity: 0.45; }
+.button-light { color: #0A101D; background: #F4F6FA; box-shadow: 0 0 34px rgba(215, 230, 252, 0.14); }
+.button-light:hover:not(:disabled) { background: #FFFFFF; }
+.button-outline { color: #DCE4EF; border-color: rgba(220, 228, 239, 0.34); background: rgba(16, 26, 43, 0.42); }
+.button-outline:hover:not(:disabled) { border-color: rgba(255,255,255,0.68); background: rgba(35, 50, 73, 0.6); }
+.button-paper { color: #31261D; border-color: rgba(97, 72, 48, 0.22); background: linear-gradient(180deg, #F0E6D5, #D8C6A9); box-shadow: 0 8px 26px rgba(0,0,0,0.24); }
+.button-paper:hover:not(:disabled) { background: #F6ECDD; }
+.opening-button { margin-top: 37px; min-width: 210px; opacity: 0; visibility: hidden; transform: translate3d(0, 10px, 0) scale(0.99); }
+.opening-button.is-visible { visibility: visible; animation: button-arrive 760ms var(--ease-object) both; }
+.scene-index { position: absolute; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom)); left: 24px; margin: 0; color: var(--mist); font-size: 9px; font-weight: 600; letter-spacing: 0.19em; text-align: center; }
+@keyframes opening-reveal {
+  0% { opacity: 0.025; transform: translate3d(0, 18px, 0) scale(0.99); }
+  72% { opacity: 0.92; transform: translate3d(0, -1px, 0) scale(1.001); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes button-arrive {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.985); }
+  72% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.005); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@media (max-width: 640px) {
+  .opening-message { font-size: clamp(27px, 7vw, 39px); }
+}
