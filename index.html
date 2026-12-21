@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080D1A">
+    <meta name="description" content="Uma experiência memorial contemplativa. Conteúdos pessoais aguardam fornecimento pelo responsável.">
+    <title>Homenagem Memorial</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/opening.css">
+    <link rel="stylesheet" href="css/tunnel.css">
+    <link rel="stylesheet" href="css/memories.css">
+    <link rel="stylesheet" href="css/music-player.css">
+    <link rel="stylesheet" href="css/letter.css">
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body class="experience-body">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <main id="conteudo" class="experience-main" tabindex="-1">
+      <section class="scene scene-opening is-active" data-scene="opening" aria-labelledby="opening-title">
+        <div class="opening-atmosphere" aria-hidden="true"></div>
+        <div class="opening-content">
+          <p class="scene-eyebrow">MENSAGEM DE ALGUÉM ESPECIAL</p>
+          <h1 id="opening-title" class="opening-message">[Mensagem inicial a ser fornecida pelo responsável]</h1>
+          <button id="opening-continue" class="button button-light opening-button" type="button">[Rótulo do botão pendente]</button>
+        </div>
+        <p class="scene-index" aria-hidden="true">UMA EXPERIÊNCIA DE MEMÓRIA</p>
+      </section>
+
+      <section class="scene scene-tunnel" data-scene="tunnel" aria-labelledby="tunnel-title" hidden>
+        <div class="tunnel-vignette" aria-hidden="true"></div>
+        <div class="tunnel-light" aria-hidden="true"></div>
+        <div class="tunnel-content">
+          <p class="scene-eyebrow">UM CAMINHO DE LUZ</p>
+          <h1 id="tunnel-title" class="tunnel-message">Parece que tem alguma coisa naquela direção. Vamos ver?</h1>
+          <button id="tunnel-continue" class="button button-light" type="button" hidden>Sim</button>
+        </div>
+      </section>
+
+      <section class="scene scene-memories" data-scene="memories" aria-labelledby="memories-title" hidden>
+        <header class="scene-header">
+          <p class="scene-eyebrow">MEMÓRIAS</p>
+          <h1 id="memories-title" tabindex="-1">Fotografias</h1>
+          <p class="scene-description">As fotografias e suas legendas serão inseridas pelo responsável.</p>
+        </header>
+        <div class="memories-layout">
+          <button id="memory-previous" class="icon-button memory-arrow" type="button" aria-label="Fotografia anterior" disabled>
+            <span aria-hidden="true">←</span>
+          </button>
+          <div id="memory-frame" class="polaroid-frame" role="group" tabindex="0" aria-label="Área da fotografia. Use as setas esquerda e direita para navegar.">
+            <div id="memory-image-area" class="photo-area"></div>
+            <div class="polaroid-caption">
+              <p id="memory-card-title" class="memory-card-title"></p>
+              <p id="memory-card-caption" class="memory-card-caption"></p>
+            </div>
+          </div>
+          <button id="memory-next" class="icon-button memory-arrow" type="button" aria-label="Próxima fotografia">
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="memory-controls">
+          <p id="memory-position" class="memory-position" aria-live="polite"></p>
+          <button id="memory-finish" class="button button-outline" type="button" hidden>Concluir memórias</button>
+        </div>
+        <p class="gesture-hint">Em telas sensíveis ao toque, deslize para navegar.</p>
+      </section>
+
+      <section class="scene scene-keepsake" data-scene="keepsake" aria-labelledby="keepsake-title" hidden>
+        <div class="keepsake-content">
+          <p class="scene-eyebrow">UMA ÚLTIMA COISINHA TE AGUARDA</p>
+          <h1 id="keepsake-title">Pensado especialmente para você.</h1>
+          <p class="scene-description">Um presente para ser aberto somente por uma pessoa especial.</p>
+          <div class="wooden-box" aria-hidden="true">
+            <div class="box-lid"></div>
+            <div class="box-body"><span class="box-lock"></span></div>
+          </div>
+          <button id="open-box" class="button button-paper" type="button">Abrir</button>
+        </div>
+      </section>
+
+      <section class="scene scene-envelope" data-scene="envelope" aria-labelledby="envelope-title" hidden>
+        <div class="envelope-content">
+          <p class="scene-eyebrow">DENTRO DA CAIXA</p>
+          <h1 id="envelope-title">Uma carta espera por você.</h1>
+          <div class="envelope-art" aria-hidden="true">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter"></div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+          </div>
+          <button id="open-envelope" class="button button-paper" type="button">Abrir envelope</button>
+        </div>
+      </section>
+
+      <section class="scene scene-letter" data-scene="letter" aria-labelledby="letter-title" hidden>
+        <div class="letter-scene-content">
+          <p class="scene-eyebrow">COM TODO O CARINHO</p>
+          <article class="letter-paper" role="region" tabindex="0" aria-labelledby="letter-title" aria-label="Carta. Área rolável para leitura integral.">
+            <div class="letter-paper-inner">
+              <p class="letter-overline">UMA CARTA</p>
+              <h1 id="letter-title">[Título da carta pendente]</h1>
+              <div id="letter-body" class="letter-body"></div>
+            </div>
+          </article>
+          <p class="letter-instruction">Quando terminar a leitura, escolha concluir para iniciar o encerramento suave.</p>
+          <button id="finish-letter" class="button button-paper" type="button">Concluir leitura</button>
+        </div>
+      </section>
+
+      <section class="scene scene-ending" data-scene="ending" aria-label="Encerramento" tabindex="-1" hidden>
+        <div class="ending-light" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <aside class="music-player" aria-label="Reprodutor musical">
+      <div class="player-mini">
+        <div class="player-cover" aria-hidden="true"><img id="player-cover-image" alt="" hidden><span id="player-cover-placeholder">♪</span></div>
+        <div class="player-track-info">
+          <span id="player-track-title" class="player-track-title">[Faixa pendente]</span>
+          <span id="player-track-artist" class="player-track-artist">[Artista pendente]</span>
+        </div>
+        <div class="player-mini-controls">
+          <button id="player-prev" class="player-control" type="button" aria-label="Faixa anterior" disabled>‹</button>
+          <button id="player-play" class="player-control player-control-main" type="button" aria-label="Reproduzir" disabled>▶</button>
+          <button id="player-next" class="player-control" type="button" aria-label="Próxima faixa" disabled>›</button>
+        </div>
+        <button id="player-expand" class="player-expand" type="button" aria-expanded="false" aria-controls="player-panel">Playlist <span aria-hidden="true">⌃</span></button>
+      </div>
+      <section id="player-panel" class="player-panel" aria-label="Controles e playlist" aria-hidden="true" hidden>
+        <div class="player-panel-header">
+          <div>
+            <p class="player-panel-kicker">REPRODUTOR</p>
+            <h2>Trilha sonora</h2>
+          </div>
+          <button id="player-close" class="player-close" type="button" aria-label="Fechar painel do player">×</button>
+        </div>
+        <p id="player-status" class="player-status" role="status" aria-live="polite">Aguardando os arquivos de áudio.</p>
+        <div class="player-progress-row">
+          <span id="player-current-time">0:00</span>
+          <input id="player-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progresso da música" disabled>
+          <span id="player-duration">0:00</span>
+        </div>
+        <div class="player-volume-row">
+          <label for="player-volume">Volume</label>
+          <input id="player-volume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+        </div>
+        <h3 class="playlist-heading">Playlist</h3>
+        <ol id="player-playlist" class="playlist-list"></ol>
+      </section>
+    </aside>
+
+    <!-- Única instância de áudio compartilhada por todas as cenas e pelo player. -->
+    <audio id="shared-audio" preload="none"></audio>
+    <div id="experience-status" class="visually-hidden" role="status" aria-live="polite"></div>
+  </body>
+</html>
